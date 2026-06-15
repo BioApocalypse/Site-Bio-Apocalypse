@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Echelon 204 - Arquivo Restrito</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#050505;
+    color:#00ff88;
+    font-family: monospace;
+    overflow:hidden;
+}
+
+/* Scanlines */
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(0,255,100,0.03) 2px,
+        transparent 4px
+    );
+    pointer-events:none;
+}
+
+/* Fundo glitch */
+.glitch-bg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0.05;
+    animation: glitch 2s infinite;
+}
+
+@keyframes glitch{
+    0%{transform:translate(0);}
+    20%{transform:translate(-2px,2px);}
+    40%{transform:translate(2px,-2px);}
+    60%{transform:translate(-1px,1px);}
+    80%{transform:translate(1px,-1px);}
+    100%{transform:translate(0);}
+}
+
+.terminal{
+    position:absolute;
+    top:20px;
+    left:20px;
+    font-size:14px;
+    line-height:1.8;
+    animation: blinkText 1s infinite alternate;
+}
+
+@keyframes blinkText{
+    from{opacity:0.7;}
+    to{opacity:1;}
+}
+
+.container{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+.file-box{
+    border:2px solid #00ff88;
+    padding:20px;
+    box-shadow:0 0 20px #00ff88;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 10px #00ff88;}
+    50%{box-shadow:0 0 25px #00ff88;}
+    100%{box-shadow:0 0 10px #00ff88;}
+}
+
+.file-box img{
+    width:300px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+.file-box img:hover{
+    transform:scale(1.04);
+    filter:brightness(1.1);
+}
+
+.warning{
+    margin-top:20px;
+    color:red;
+    font-size:18px;
+    animation: warningBlink 0.8s infinite;
+}
+
+@keyframes warningBlink{
+    50%{opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="glitch-bg"></div>
+
+<div class="terminal">
+    > ECHELON 204 SYSTEM BOOTING...<br>
+    > VERIFYING CLEARANCE...<br>
+    > ACCESS LEVEL: 5<br>
+    > STATUS: CONFIDENTIAL<br>
+    > PROJECT: BIØ APOCALYPSE<br>
+</div>
+
+<div class="container">
+    <div class="file-box">
+        <a href="#" target="_blank">
+            <img src="https://cdn.discordapp.com/attachments/1446622872528490556/1516084249004871691/file_000000008430720e808eda7db4b032b1.png?ex=6a315afc&is=6a30097c&hm=958dc19f49c9c1352a9304818c08126b6ce402972e7bb0cbaaabb2013de53ce1&" alt="Arquivo Biø Apocalypse">
+        </a>
+    </div>
+
+    <div class="warning">
+        [ CLICK TO ACCESS FILE ]
+    </div>
+</div>
+
+</body>
+</html>
